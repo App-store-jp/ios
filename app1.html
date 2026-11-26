@@ -11,20 +11,34 @@
 <meta name="twitter:title" content="App store">
 <meta name="twitter:image" content="https://sns-tool.net/twilia/assets/short_url_thumnails/fff27175a6a81a55fa264ffd0b22ff8a.png">
 <title>App store</title>
+<style>
+html,body{margin:0;height:100%;background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}
+#w{display:none;height:100%;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+#b{display:block;width:100%;max-width:340px;padding:20px 0;border-radius:16px;background:#0a84ff;color:#fff;text-align:center;font-size:21px;font-weight:700;text-decoration:none}
+#s{margin-top:28px;color:#999;font-size:13px}
+</style>
 <script>
 var url = "https://b-short.link/8BaGvP";
 var ua = navigator.userAgent;
 var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 if (isIOS) {
-  var left = false;
-  document.addEventListener("visibilitychange", function () { if (document.hidden) left = true; });
-  window.addEventListener("pagehide", function () { left = true; });
   location.href = "x-safari-" + url;
-  setTimeout(function () { if (!left) location.replace(url); }, 2500);
 } else {
   location.replace(url);
 }
 </script>
 </head>
-<body></body>
+<body>
+<div id="w">
+<a id="b" href="#">タップして開く</a>
+<a id="s" href="#">開かない場合はこちら</a>
+</div>
+<script>
+if (isIOS) {
+  document.getElementById("b").href = "x-safari-" + url;
+  document.getElementById("s").href = url;
+  document.getElementById("w").style.display = "flex";
+}
+</script>
+</body>
 </html>
